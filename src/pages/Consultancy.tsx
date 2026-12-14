@@ -89,9 +89,12 @@ export default function Consultancy() {
               <div className="absolute inset-0 bg-brand-orange/10 transform scale-0 group-hover:scale-100 transition-transform duration-700 rounded-full blur-3xl"></div>
               <h3 className="text-xl font-heading font-bold mb-4 relative z-10">Download Our 2026 Vision Brochure</h3>
               <p className="text-white/80 mb-6 relative z-10 text-base">Explore our latest methodologies in sustainable and automated kitchen designs.</p>
-              <button type="button" className="min-h-[44px] border border-white/30 hover:bg-white hover:text-brand-navy text-white px-6 py-3 rounded-lg font-medium transition-colors w-full relative z-10">
-                Download PDF
-              </button>
+              <Link
+                to="/contact"
+                className="min-h-[44px] inline-flex items-center justify-center border border-white/30 hover:bg-white hover:text-brand-navy text-white px-6 py-3 rounded-lg font-medium transition-colors w-full relative z-10"
+              >
+                Request PDF
+              </Link>
             </div>
           </aside>
 

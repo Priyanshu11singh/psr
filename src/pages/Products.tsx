@@ -17,7 +17,7 @@ export default function Products() {
           {categories.map((c) => (
             <Link key={c.href} to={c.href} className="card p-6 sm:p-8 group block hover:-translate-y-1 transition-transform">
               <h2 className="text-xl font-heading font-bold text-brand-navy mb-3 group-hover:text-brand-orange transition-colors">{c.label}</h2>
-              <span className="min-h-[44px] inline-flex items-center text-sm font-semibold text-brand-orange">View range &rarr;</span>
+              <span className="min-h-[44px] inline-flex items-center text-sm font-semibold text-brand-orangeText">View range &rarr;</span>
             </Link>
           ))}
         </div>

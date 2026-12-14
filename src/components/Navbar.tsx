@@ -3,7 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { site, whatsappLink } from '../config/site';
-import logoImg from '../assets/images/logo.jpeg';
+import logoImg from '../assets/images/logo.webp';
 
 const WHATSAPP_DISPLAY = site.phoneDisplay;
 const WHATSAPP_LINK = whatsappLink();
@@ -74,6 +74,17 @@ export default function Navbar() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
+  const [prevPathname, setPrevPathname] = useState(location.pathname);
+
+  const isProductsActive = location.pathname.startsWith('/products');
+  const isServicesActive = location.pathname.startsWith('/services');
+  const isResourcesActive = ['/about', '/industries'].includes(location.pathname);
+
+  if (location.pathname !== prevPathname) {
+    setPrevPathname(location.pathname);
+    setIsOpen(false);
+    setActiveDropdown(null);
+  }
 
   useOnClickOutside(navRef, () => setActiveDropdown(null));
 
@@ -84,12 +95,6 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  // Close dropdowns and mobile menu on route change
-  useEffect(() => {
-    setIsOpen(false);
-    setActiveDropdown(null);
-  }, [location]);
 
   // Lock background scroll while mobile menu is open
   useEffect(() => {
@@ -136,7 +141,14 @@ export default function Navbar() {
           >
             <button
               type="button"
-              className="flex items-center gap-1 min-h-[44px] text-sm font-heading font-medium text-[#0F172A] hover:text-[#F58220] transition-colors py-2 cursor-pointer"
+              onClick={() => setActiveDropdown(activeDropdown === 'products' ? null : 'products')}
+              aria-expanded={activeDropdown === 'products'}
+              aria-haspopup="true"
+              className={`flex items-center gap-1 min-h-[44px] text-sm font-heading font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 rounded transition-colors py-2 cursor-pointer border-b-2 ${
+                isProductsActive
+                  ? 'text-[#B84F00] border-[#F58220] font-semibold'
+                  : 'text-[#0F172A] border-transparent hover:text-[#B84F00]'
+              }`}
             >
               Products <ChevronDown className="w-4 h-4" />
             </button>
@@ -157,7 +169,11 @@ export default function Navbar() {
                             <Link
                               key={i}
                               to={item.href}
-                              className="block text-[#0F172A] hover:text-[#F58220] py-4 border-b border-gray-100 last:border-0 transition-colors text-base"
+                              className={`block py-4 border-b border-gray-100 last:border-0 transition-colors text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded ${
+                                location.pathname === item.href
+                                  ? 'text-[#B84F00] font-semibold'
+                                  : 'text-[#0F172A] hover:text-[#B84F00]'
+                              }`}
                             >
                               {item.label}
                             </Link>
@@ -175,7 +191,7 @@ export default function Navbar() {
                         </p>
                         <Link
                           to="/products"
-                          className="bg-[#F58220] text-white px-5 py-2.5 rounded text-sm font-bold hover:bg-[#D66C0F] transition-colors inline-flex items-center"
+                          className="min-h-[44px] bg-[#F58220] text-[#08386E] px-5 py-2.5 rounded text-sm font-bold hover:bg-[#D66C0F] transition-colors inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
                         >
                           View All Products <ArrowRight className="w-4 h-4 ml-2" />
                         </Link>
@@ -195,7 +211,14 @@ export default function Navbar() {
           >
             <button
               type="button"
-              className="flex items-center gap-1 min-h-[44px] text-sm font-heading font-medium text-[#0F172A] hover:text-[#F58220] transition-colors py-2 cursor-pointer"
+              onClick={() => setActiveDropdown(activeDropdown === 'services' ? null : 'services')}
+              aria-expanded={activeDropdown === 'services'}
+              aria-haspopup="true"
+              className={`flex items-center gap-1 min-h-[44px] text-sm font-heading font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 rounded transition-colors py-2 cursor-pointer border-b-2 ${
+                isServicesActive
+                  ? 'text-[#B84F00] border-[#F58220] font-semibold'
+                  : 'text-[#0F172A] border-transparent hover:text-[#B84F00]'
+              }`}
             >
               Services <ChevronDown className="w-4 h-4" />
             </button>
@@ -213,7 +236,11 @@ export default function Navbar() {
                       <li key={idx}>
                         <Link
                           to={item.href}
-                          className="block text-[#0F172A] hover:text-[#F58220] py-3 px-5 border-b border-gray-100 last:border-0 transition-colors text-sm"
+                          className={`block py-3 px-5 border-b border-gray-100 last:border-0 transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-orange ${
+                            location.pathname === item.href
+                              ? 'text-[#B84F00] font-semibold bg-orange-50/50'
+                              : 'text-[#0F172A] hover:text-[#B84F00]'
+                          }`}
                         >
                           {item.label}
                         </Link>
@@ -233,7 +260,14 @@ export default function Navbar() {
           >
             <button
               type="button"
-              className="flex items-center gap-1 min-h-[44px] text-sm font-heading font-medium text-[#0F172A] hover:text-[#F58220] transition-colors py-2 cursor-pointer"
+              onClick={() => setActiveDropdown(activeDropdown === 'resources' ? null : 'resources')}
+              aria-expanded={activeDropdown === 'resources'}
+              aria-haspopup="true"
+              className={`flex items-center gap-1 min-h-[44px] text-sm font-heading font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 rounded transition-colors py-2 cursor-pointer border-b-2 ${
+                isResourcesActive
+                  ? 'text-[#B84F00] border-[#F58220] font-semibold'
+                  : 'text-[#0F172A] border-transparent hover:text-[#B84F00]'
+              }`}
             >
               Resources <ChevronDown className="w-4 h-4" />
             </button>
@@ -251,7 +285,11 @@ export default function Navbar() {
                       <li key={idx}>
                         <Link
                           to={item.href}
-                          className="block text-sm font-medium text-[#0F172A] hover:text-[#F58220] hover:bg-orange-50 px-4 py-2 transition-colors"
+                          className={`block text-sm font-medium hover:bg-orange-50 px-4 py-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-orange ${
+                            location.pathname === item.href
+                              ? 'text-[#B84F00] font-semibold bg-orange-50/70'
+                              : 'text-[#0F172A] hover:text-[#B84F00]'
+                          }`}
                         >
                           {item.label}
                         </Link>
@@ -266,8 +304,10 @@ export default function Navbar() {
           <NavLink
             to="/contact"
             className={({ isActive }) =>
-              `min-h-[44px] inline-flex items-center text-sm font-heading font-medium transition-colors py-2 ${
-                isActive ? 'text-[#F58220]' : 'text-[#0F172A] hover:text-[#F58220]'
+              `min-h-[44px] inline-flex items-center text-sm font-heading font-medium transition-colors py-2 border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 rounded ${
+                isActive
+                  ? 'text-[#B84F00] border-[#F58220] font-semibold'
+                  : 'text-[#0F172A] border-transparent hover:text-[#B84F00]'
               }`
             }
           >
@@ -281,7 +321,7 @@ export default function Navbar() {
             href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="wa-shake w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:bg-[#128C7E] transition-colors shadow-md"
+            className="wa-shake w-12 h-12 rounded-full bg-[#15803D] text-white flex items-center justify-center hover:bg-[#166534] transition-colors shadow-md"
             aria-label={`Chat on WhatsApp ${WHATSAPP_DISPLAY}`}
             title={WHATSAPP_DISPLAY}
           >
@@ -289,7 +329,7 @@ export default function Navbar() {
           </a>
           <Link
             to="/contact"
-            className="min-h-[44px] inline-flex items-center px-6 py-2.5 bg-[#F58220] text-white font-bold rounded hover:bg-[#D66C0F] transition-colors shadow-md text-sm tracking-wide uppercase"
+            className="min-h-[44px] inline-flex items-center px-6 py-2.5 bg-[#F58220] text-[#08386E] font-bold rounded hover:bg-[#D66C0F] transition-colors shadow-md text-sm tracking-wide uppercase"
           >
             Get a Quote
           </Link>
@@ -461,7 +501,7 @@ export default function Navbar() {
             <div className="pt-6 border-t border-gray-100 flex flex-col gap-3">
               <Link
                 to="/contact"
-                className="w-full min-h-[48px] flex items-center justify-center py-3.5 bg-[#F58220] text-white font-bold uppercase tracking-wide rounded hover:bg-[#D66C0F] transition-colors shadow-md text-center text-sm"
+                className="w-full min-h-[48px] flex items-center justify-center py-3.5 bg-[#F58220] text-[#08386E] font-bold uppercase tracking-wide rounded hover:bg-[#D66C0F] transition-colors shadow-md text-center text-sm"
               >
                 Get a Quote
               </Link>
@@ -469,7 +509,7 @@ export default function Navbar() {
                 href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[48px] py-3.5 bg-[#25D366] text-white font-bold uppercase tracking-wide rounded hover:bg-[#128C7E] transition-colors shadow-md text-center flex items-center justify-center gap-2 text-sm"
+                className="w-full min-h-[48px] py-3.5 bg-[#15803D] text-white font-bold uppercase tracking-wide rounded hover:bg-[#166534] transition-colors shadow-md text-center flex items-center justify-center gap-2 text-sm"
               >
                 <WhatsAppIcon className="w-5 h-5" />
                 WhatsApp {WHATSAPP_DISPLAY}

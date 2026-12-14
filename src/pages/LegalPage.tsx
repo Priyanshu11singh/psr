@@ -9,7 +9,7 @@ export default function LegalPage({ title, updated, children }: { title: string;
           <p className="text-brand-white/75 mt-3 text-sm">Last updated: {updated}</p>
         </div>
       </div>
-      <div className="container-custom max-w-3xl space-y-4 text-base text-brand-gray leading-relaxed [&_h2]:text-xl [&_h2]:font-heading [&_h2]:font-bold [&_h2]:text-brand-navy [&_h2]:mt-8 [&_ul]:list-disc [&_ul]:pl-6 [&_a]:text-brand-orange [&_a]:underline [&_a]:break-all">
+      <div className="container-custom max-w-3xl space-y-4 text-base text-brand-gray leading-relaxed [&_h2]:text-xl [&_h2]:font-heading [&_h2]:font-bold [&_h2]:text-brand-navy [&_h2]:mt-8 [&_ul]:list-disc [&_ul]:pl-6 [&_a]:text-brand-orangeText [&_a]:underline [&_a]:break-all">
         {children}
       </div>
     </div>

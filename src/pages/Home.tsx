@@ -52,7 +52,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <p className="text-sm font-bold text-brand-orange uppercase tracking-widest mb-2">Our Esteemed Clients</p>
+            <p className="text-sm font-bold text-brand-orangeText uppercase tracking-widest mb-2">Our Esteemed Clients</p>
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-brand-navy">Trusted by Industry Leaders Worldwide</h2>
           </motion.div>
         </div>
@@ -110,7 +110,7 @@ export default function Home() {
                 PSR Equipment is a manufacturer and supplier of commercial kitchen equipment. We design, build and install durable, customized kitchens for hotels, restaurants, hospitals, institutions and canteens.
               </motion.p>
               <motion.div variants={fadeInUp}>
-                <Link to="/about" className="min-h-[44px] inline-flex items-center gap-2 font-semibold text-brand-orange hover:text-brand-navy transition-colors">
+                <Link to="/about" className="min-h-[44px] inline-flex items-center gap-2 font-semibold text-brand-orangeText hover:text-brand-navy transition-colors">
                   Learn more about PSR <ArrowRight className="w-4 h-4" />
                 </Link>
               </motion.div>
@@ -166,14 +166,15 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: (i % 3) * 0.08 }}
+                className="h-full"
               >
-              <Link to={cat.href} className="card p-6 sm:p-8 group block h-full bg-brand-white">
+              <Link to={cat.href} className="card p-6 sm:p-8 group flex flex-col h-full bg-brand-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2">
                 <div className="w-14 h-14 bg-brand-light rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-orange group-hover:text-brand-white transition-colors duration-300">
                   <cat.icon className="w-7 h-7 text-brand-navy group-hover:text-brand-white transition-colors" />
                 </div>
                 <h3 className="text-xl font-heading font-bold text-brand-navy mb-3">{cat.title}</h3>
                 <p className="text-brand-gray/80 text-base mb-6">{cat.desc}</p>
-                <span className="text-sm font-semibold text-brand-orange flex items-center gap-1 group-hover:gap-2 transition-all">
+                <span className="mt-auto text-sm font-semibold text-brand-orangeText flex items-center gap-1 group-hover:gap-2 transition-all">
                   View Category <ArrowRight className="w-4 h-4" />
                 </span>
               </Link>

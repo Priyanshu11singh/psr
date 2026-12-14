@@ -1,16 +1,9 @@
 import { useParams, Link } from 'react-router-dom';
-import { Layers, Package, Snowflake, Store, UtensilsCrossed, Wind, type LucideIcon } from 'lucide-react';
-import { findProduct } from '../data/catalog';
+import { ChevronRight } from 'lucide-react';
+import { categories, findProduct } from '../data/catalog';
 import { whatsappLink } from '../config/site';
+import ProductImage from '../components/ProductImage';
 import NotFound from './NotFound';
-
-const placeholderIcons: Record<string, LucideIcon> = {
-  refrigeration: Snowflake,
-  'display-cabinets': Store,
-  exhaust: Wind,
-  'table-sinks': Layers,
-  preparation: UtensilsCrossed,
-};
 
 export default function ProductDetail() {
   const { category, slug } = useParams();
@@ -18,24 +11,61 @@ export default function ProductDetail() {
 
   if (!product) return <NotFound />;
 
-  const PlaceholderIcon = placeholderIcons[category ?? ''] ?? Package;
+  const currentCategory = categories.find((c) => c.href === `/products/${category}`);
+  const categoryLabel = currentCategory?.label ?? category?.replace(/-/g, ' ') ?? 'Products';
 
   return (
-    <div className="pt-24 pb-16">
-      <div className="container-custom pt-4 sm:pt-8">
-        <Link to={`/products/${category}`} className="min-h-[44px] inline-flex items-center text-sm text-brand-orange font-semibold hover:underline mb-4 sm:mb-6">
-          &larr; Back to {category?.replace(/-/g, ' ')}
+    <div className="pt-24 pb-16 bg-gray-50/40 min-h-screen">
+      {/* Breadcrumb bar */}
+      <div className="bg-brand-navy py-4 px-4">
+        <div className="container-custom">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-y-1 text-sm font-medium text-white/80"
+          >
+            <Link
+              to="/"
+              className="min-h-[44px] inline-flex items-center hover:text-[#FFAB5E] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded"
+            >
+              Home
+            </Link>
+            <ChevronRight className="w-4 h-4 mx-2 shrink-0" aria-hidden="true" />
+            <Link
+              to="/products"
+              className="min-h-[44px] inline-flex items-center hover:text-[#FFAB5E] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded"
+            >
+              Products
+            </Link>
+            <ChevronRight className="w-4 h-4 mx-2 shrink-0" aria-hidden="true" />
+            <Link
+              to={`/products/${category}`}
+              className="min-h-[44px] inline-flex items-center hover:text-[#FFAB5E] transition-colors capitalize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded"
+            >
+              {categoryLabel}
+            </Link>
+            <ChevronRight className="w-4 h-4 mx-2 shrink-0" aria-hidden="true" />
+            <span className="text-[#FFAB5E] min-h-[44px] inline-flex items-center">{product.name}</span>
+          </nav>
+        </div>
+      </div>
+
+      <div className="container-custom pt-6 sm:pt-10">
+        <Link
+          to={`/products/${category}`}
+          className="min-h-[44px] inline-flex items-center text-sm text-brand-orangeText font-semibold hover:underline mb-4 sm:mb-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded"
+        >
+          &larr; Back to {categoryLabel}
         </Link>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-          <div className="bg-white aspect-square rounded-xl flex items-center justify-center border border-gray-100 shadow-sm overflow-hidden p-4 sm:p-6">
-            {product.image ? (
-              <img src={product.image} alt={product.name} decoding="async" className="w-full h-full object-contain" />
-            ) : (
-              <div className="w-full h-full rounded-lg bg-gray-100 flex flex-col items-center justify-center gap-3 p-6 text-center">
-                <PlaceholderIcon className="w-16 h-16 text-brand-navy/40" strokeWidth={1.5} aria-hidden="true" />
-                <span className="text-sm font-medium text-brand-gray">{product.name}</span>
-              </div>
-            )}
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-start">
+          <div className="bg-white aspect-square rounded-xl flex items-center justify-center border border-gray-200/80 shadow-sm overflow-hidden p-4 sm:p-8">
+            <ProductImage
+              src={product.image}
+              alt={product.name}
+              category={category}
+              eager
+              size="detail"
+            />
           </div>
           <div>
             {product.itemCode && (
@@ -45,7 +75,7 @@ export default function ProductDetail() {
             )}
             <h1 className="text-3xl md:text-5xl font-heading font-bold text-brand-navy mb-4">{product.name}</h1>
             {/* TODO(owner): add per-product description and specifications (size, material, fuel type) in src/data/catalog.ts, then render them here. */}
-            <p className="text-brand-gray text-lg mb-6 leading-relaxed">
+            <p className="text-brand-gray text-base sm:text-lg mb-6 leading-relaxed">
               {product.description ??
                 `Commercial-grade ${product.name.toLowerCase()} from PSR Equipment, built for daily heavy use in professional kitchens. Sizes and configurations can be customized to suit your kitchen.`}
             </p>
@@ -59,7 +89,10 @@ export default function ProductDetail() {
                     <tbody className="divide-y divide-gray-100">
                       {product.specs.map((spec) => (
                         <tr key={spec.label}>
-                          <th scope="row" className="px-4 py-3 font-medium text-brand-navy whitespace-nowrap bg-gray-50/60 w-1/3">
+                          <th
+                            scope="row"
+                            className="px-4 py-3 font-medium text-brand-navy whitespace-nowrap bg-gray-50/60 w-1/3"
+                          >
                             {spec.label}
                           </th>
                           <td className="px-4 py-3 text-brand-gray">{spec.value}</td>
@@ -80,18 +113,20 @@ export default function ProductDetail() {
                 </ul>
               </div>
             )}
-            <ul className="space-y-2 mb-8 text-brand-gray">
+            <ul className="space-y-2 mb-8 text-brand-gray text-base">
               <li>• Manufactured for commercial kitchens</li>
               <li>• Custom sizes and configurations available</li>
               <li>• Installation and after-sales support</li>
             </ul>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link to="/contact" className="btn-primary w-full sm:w-auto justify-center">Request a Quote</Link>
+              <Link to="/contact" className="btn-primary w-full sm:w-auto justify-center">
+                Request a Quote
+              </Link>
               <a
                 href={whatsappLink(`Hi, I'm interested in the ${product.name}. Please share details and price.`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary w-full sm:w-auto justify-center bg-brand-navy"
+                className="btn-secondary w-full sm:w-auto justify-center"
               >
                 Enquire on WhatsApp
               </a>

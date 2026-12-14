@@ -17,6 +17,8 @@ export const site = {
   // hours: 'Mon–Sat, 9:00 AM – 6:00 PM',
   // Create a free form at https://formspree.io and set VITE_FORM_ENDPOINT in Vercel (see .env.example)
   formEndpoint: (import.meta.env.VITE_FORM_ENDPOINT as string | undefined) ?? '',
+  // TODO(owner): set VITE_SITE_URL in Vercel and replace the placeholder domain in public/robots.txt and public/sitemap.xml.
+  siteUrl: ((import.meta.env.VITE_SITE_URL as string | undefined) ?? '').replace(/\/+$/, ''),
 } as const;
 
 export const whatsappLink = (message = 'Hi, I want to know more about your commercial kitchen equipment.') =>

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 // TODO(owner): replace with a PSR kitchen video or photo
 import heroVideo from '../assets/images/hero-video.mp4';
-import heroMobileBg from '../assets/product/island-suites-new-side-a.jpg';
+import heroMobileBg from '../assets/product/island-suites-new-side-a.webp';
 
 const slides = [
   { lineOne: "Manufacturer of", lineTwo: "Commercial Kitchen Equipment" },
@@ -109,15 +109,15 @@ export default function Hero() {
           >
             <Link
               to="/contact"
-              className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-8 py-3.5 bg-[#F58220] hover:bg-[#D66C0F] text-[#08386E] font-bold rounded-md text-base sm:text-lg transition-colors text-center"
+              className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-8 py-3.5 bg-[#F58220] hover:bg-[#D66C0F] text-[#08386E] font-bold rounded-md text-base sm:text-lg transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#08386E]"
             >
-              Plan Your Project
+              Get a Quote
             </Link>
             <Link
-              to="/contact"
-              className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-8 py-3.5 border-2 border-white text-white hover:bg-white hover:text-[#08386E] font-bold rounded-md text-base sm:text-lg transition-colors text-center"
+              to="/products"
+              className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-8 py-3.5 border-2 border-white text-white hover:bg-white hover:text-[#08386E] font-bold rounded-md text-base sm:text-lg transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#08386E]"
             >
-              Contact Us
+              View Products
             </Link>
           </motion.div>
 

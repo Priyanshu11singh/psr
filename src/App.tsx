@@ -3,6 +3,7 @@ import { Suspense, lazy } from 'react';
 import { MotionConfig } from 'framer-motion';
 import MainLayout from './layouts/MainLayout';
 import ScrollToTop from './components/ScrollToTop';
+import RouteMeta from './components/RouteMeta';
 
 // Lazy load pages for code splitting
 const Home = lazy(() => import('./pages/Home'));
@@ -34,6 +35,7 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <Router>
+        <RouteMeta />
         <ScrollToTop />
         <MainLayout>
           <Suspense fallback={<PageLoader />}>

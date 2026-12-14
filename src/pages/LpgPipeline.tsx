@@ -6,7 +6,7 @@ const serviceCategories = [
   { label: "Consultancy", href: "/services/consultancy" },
   { label: "Layout Designing & Kitchen Solutions", href: "/services/layout-design" },
   { label: "L.P.G Pipeline Designing & Installation", href: "/services/lpg-pipeline" },
-  { label: "Exhaust System Ducting", href: "/services/exhaust-system" },
+  { label: "Exhaust System Ducting", href: "/services/exhaust-ducting" },
   { label: "Fresh Air Supply System", href: "/services/fresh-air" },
   { label: "AMC", href: "/services/amc" },
 ];
@@ -38,7 +38,7 @@ export default function LpgPipeline() {
             <ChevronRight className="w-4 h-4 mx-2 shrink-0" aria-hidden="true" />
             <Link to="/services" className="min-h-[44px] inline-flex items-center hover:text-brand-orange transition-colors">Services</Link>
             <ChevronRight className="w-4 h-4 mx-2 shrink-0" aria-hidden="true" />
-            <span className="text-brand-orange min-h-[44px] inline-flex items-center">L.P.G Pipeline</span>
+            <span className="text-[#FFAB5E] min-h-[44px] inline-flex items-center">L.P.G Pipeline</span>
           </motion.nav>
         </div>
       </section>

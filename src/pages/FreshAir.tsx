@@ -38,7 +38,7 @@ export default function FreshAir() {
             <ChevronRight className="w-4 h-4 mx-2 shrink-0" aria-hidden="true" />
             <Link to="/services" className="min-h-[44px] inline-flex items-center hover:text-brand-orange transition-colors">Services</Link>
             <ChevronRight className="w-4 h-4 mx-2 shrink-0" aria-hidden="true" />
-            <span className="text-brand-orange min-h-[44px] inline-flex items-center">Fresh Air Supply</span>
+            <span className="text-[#FFAB5E] min-h-[44px] inline-flex items-center">Fresh Air Supply</span>
           </motion.nav>
         </div>
       </section>

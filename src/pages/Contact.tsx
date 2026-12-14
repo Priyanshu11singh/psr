@@ -22,7 +22,7 @@ type FormData = z.infer<typeof formSchema>;
 type Status = 'idle' | 'success' | 'error';
 
 const inputClass =
-  'w-full px-4 py-3 text-base rounded-md border border-brand-gray/30 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent';
+  'w-full px-4 py-3 text-base rounded-md border border-brand-gray/30 bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:border-transparent transition-shadow';
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
@@ -38,7 +38,6 @@ export default function Contact() {
     if (data.website) return; // bot
 
     if (!site.formEndpoint) {
-      console.error('VITE_FORM_ENDPOINT is not set; contact form cannot send.');
       setStatus('error');
       return;
     }
@@ -59,8 +58,7 @@ export default function Contact() {
       if (!res.ok) throw new Error(`Form service responded ${res.status}`);
       setStatus('success');
       reset();
-    } catch (err) {
-      console.error(err);
+    } catch {
       setStatus('error');
     }
   };
@@ -115,7 +113,7 @@ export default function Contact() {
                     href={whatsappLink()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] inline-flex items-center text-sm font-semibold text-brand-orange hover:underline"
+                    className="min-h-[44px] inline-flex items-center text-sm font-semibold text-[#FFAB5E] hover:underline"
                   >
                     Chat on WhatsApp →
                   </a>

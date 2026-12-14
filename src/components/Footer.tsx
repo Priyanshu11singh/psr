@@ -1,7 +1,7 @@
 import { site } from '../config/site';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Check, ChevronRight, ArrowUp } from 'lucide-react';
-import logoImg from '../assets/images/logo.jpeg';
+import logoImg from '../assets/images/logo.webp';
 
 interface FooterLink {
   label: string;
@@ -32,6 +32,7 @@ const productLinks: FooterLink[] = [
   { label: 'Preparation Equipment', to: '/products/preparation' },
   { label: 'Exhaust Equipment', to: '/products/exhaust' },
   { label: 'Trolley & Racks', to: '/products/trolley-racks' },
+  { label: 'Island Kitchen', to: '/products/island-kitchen' },
 ];
 
 function FooterHeading({ children }: { children: React.ReactNode }) {
@@ -50,7 +51,7 @@ function LinkList({ links }: { links: FooterLink[] }) {
         <li key={l.label}>
           <Link
             to={l.to}
-            className="group min-h-[44px] inline-flex items-center gap-1.5 text-white/75 hover:text-brand-orange transition-all duration-200"
+            className="group min-h-[44px] inline-flex items-center gap-1.5 text-white/85 hover:text-[#FFAB5E] transition-all duration-200"
           >
             <ChevronRight className="w-4 h-4 text-brand-orange opacity-60 group-hover:translate-x-1 group-hover:opacity-100 transition-all duration-200 shrink-0" />
             <span>{l.label}</span>
@@ -109,10 +110,10 @@ export default function Footer() {
               <img src={logoImg} alt="PSR Equipment Logo" className="h-10 w-auto object-contain" loading="lazy" decoding="async" />
             </Link>
             <h3 className="font-heading font-bold text-xl mb-1">PSR Equipment</h3>
-            <p className="text-brand-orange text-sm font-semibold mb-4">
+            <p className="text-[#FFAB5E] text-sm font-semibold mb-4">
               Manufacturer & Supplier of Commercial Kitchen Equipment
             </p>
-            <p className="text-white/75 leading-relaxed">
+            <p className="text-white/85 leading-relaxed">
               PSR Equipment is a manufacturer and supplier of commercial kitchen equipment, providing
               durable, reliable, and customized solutions for commercial kitchens.
             </p>
@@ -165,11 +166,11 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="bg-black/25 border-t border-white/10">
         <div className="container-custom pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
-          <p className="text-white/65 text-center md:text-left">
+          <p className="text-white/85 text-center md:text-left">
             © 2026 PSR Equipment. All Rights Reserved.
           </p>
-          <p className="text-brand-orange font-semibold italic text-center">Better Kitchen… Better Business…</p>
-          <div className="flex flex-wrap items-center justify-center gap-5 text-white/65">
+          <p className="text-[#FFAB5E] font-semibold italic text-center">Better Kitchen… Better Business…</p>
+          <div className="flex flex-wrap items-center justify-center gap-5 text-white/85">
             <Link to="/privacy-policy" className="min-h-[44px] inline-flex items-center hover:text-white transition-colors">
               Privacy Policy
             </Link>
