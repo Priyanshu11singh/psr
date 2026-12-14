@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { 
-  ArrowRight, Zap, Settings, Factory, Cog, Building, ChefHat, PlusSquare, GraduationCap, Briefcase
+  ArrowRight, Zap, Settings, Factory, Cog, Building, ChefHat, PlusSquare, GraduationCap, Briefcase, Snowflake, Store, Wind, Layers, UtensilsCrossed
 } from 'lucide-react';
 import Hero from '../components/Hero';
 import WhyChooseUs from '../components/WhyChooseUs';
-import Testimonials from '../components/Testimonials';
 import centralParkLogo from '../assets/logo/central-park.webp';
 import esicLogo from '../assets/logo/esic.webp';
 import fortisLogo from '../assets/logo/fortis.webp';
@@ -34,8 +33,10 @@ const staggerContainer = {
 };
 
 export default function Home() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <div className="pt-20 lg:pt-0">
+    <div>
       {/* 1. HERO SECTION */}
       <Hero />
 
@@ -63,25 +64,30 @@ export default function Home() {
           <div className="absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
           <motion.div
-            className="flex flex-nowrap items-center gap-10 md:gap-20 w-max pl-10 md:pl-20"
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{
-              repeat: Infinity,
-              ease: "linear",
-              duration: 25,
-            }}
+            className="flex flex-nowrap items-center gap-8 sm:gap-10 md:gap-20 w-max pl-6 sm:pl-10 md:pl-20"
+            animate={prefersReducedMotion ? undefined : { x: ["0%", "-50%"] }}
+            transition={
+              prefersReducedMotion
+                ? undefined
+                : {
+                    repeat: Infinity,
+                    ease: "linear",
+                    duration: 25,
+                  }
+            }
           >
             {/* We duplicate the logos array 4 times to ensure seamless infinite scroll even on wide screens */}
             {[...clientLogos, ...clientLogos, ...clientLogos, ...clientLogos].map((logo, i) => (
               <div 
                 key={i} 
-                className="flex-shrink-0 w-32 md:w-44 h-24 flex items-center justify-center group/logo bg-white rounded-xl p-4 hover:shadow-xl hover:shadow-brand-orange/10 border border-transparent hover:border-brand-gray/10 transition-all duration-300"
+                className="flex-shrink-0 w-28 sm:w-32 md:w-44 h-20 sm:h-24 flex items-center justify-center group/logo bg-white rounded-xl p-3 sm:p-4 hover:shadow-xl hover:shadow-brand-orange/10 border border-transparent hover:border-brand-gray/10 transition-all duration-300"
               >
                 <img 
                   src={logo.src} 
                   alt={logo.name} 
                   className="max-w-full max-h-full object-contain grayscale opacity-60 group-hover/logo:grayscale-0 group-hover/logo:opacity-100 transition-all duration-500 group-hover/logo:scale-110" 
                   loading="lazy" 
+                  decoding="async"
                 />
               </div>
             ))}
@@ -92,40 +98,40 @@ export default function Home() {
       {/* 3. ABOUT PREVIEW */}
       <section className="section-padding bg-brand-white">
         <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <motion.div 
               initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }}
               variants={staggerContainer}
             >
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading font-bold text-brand-navy mb-6">
-                Decades of excellence in manufacturing.
+                Kitchens built to work as hard as you do.
               </motion.h2>
-              <motion.p variants={fadeInUp} className="text-brand-gray/80 text-lg mb-6 leading-relaxed">
-                Since 1998, PSR Equipment has been at the forefront of industrial innovation. Our machinery powers the production lines of the world's most demanding sectors—delivering uncompromising precision, reliability, and efficiency.
+              <motion.p variants={fadeInUp} className="text-brand-gray/80 text-base sm:text-lg mb-6 leading-relaxed">
+                PSR Equipment is a manufacturer and supplier of commercial kitchen equipment. We design, build and install durable, customized kitchens for hotels, restaurants, hospitals, institutions and canteens.
               </motion.p>
               <motion.div variants={fadeInUp}>
-                <Link to="/about" className="inline-flex items-center gap-2 font-semibold text-brand-orange hover:text-brand-navy transition-colors">
-                  Learn more about our legacy <ArrowRight className="w-4 h-4" />
+                <Link to="/about" className="min-h-[44px] inline-flex items-center gap-2 font-semibold text-brand-orange hover:text-brand-navy transition-colors">
+                  Learn more about PSR <ArrowRight className="w-4 h-4" />
                 </Link>
               </motion.div>
             </motion.div>
             
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               {[
-                { number: "25+", label: "Years Experience" },
-                { number: "10k+", label: "Machines Delivered" },
-                { number: "45", label: "Countries Served" },
-                { number: "24/7", label: "Global Support" },
+                { number: "Custom", label: "Built To Your Space" },
+                { number: "End-to-End", label: "Design To Installation" },
+                { number: "Hospitals & Hotels", label: "Trusted By" },
+                { number: "AMC", label: "After-Sales Support" },
               ].map((stat, i) => (
                 <motion.div 
                   key={i}
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.95 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="bg-brand-light p-8 rounded-lg border border-brand-gray/10 text-center"
+                  transition={{ delay: i * 0.08 }}
+                  className="bg-brand-light p-6 sm:p-8 rounded-lg border border-brand-gray/10 text-center"
                 >
-                  <div className="text-4xl md:text-5xl font-heading font-bold text-brand-navy mb-2">{stat.number}</div>
+                  <div className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-brand-navy mb-2 break-words">{stat.number}</div>
                   <div className="text-sm font-semibold tracking-wide text-brand-gray uppercase">{stat.label}</div>
                 </motion.div>
               ))}
@@ -135,36 +141,42 @@ export default function Home() {
       </section>
 
       {/* 4. PRODUCT CATEGORIES */}
-      <section className="section-padding bg-brand-light angled-top angled-bottom relative z-10 pb-32">
+      <section className="bg-brand-light angled-both relative z-10 pt-16 pb-20 md:pt-28 md:pb-32">
         <div className="container-custom">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-brand-navy mb-4">Core Capabilities</h2>
-            <p className="text-brand-gray text-lg max-w-2xl mx-auto">Explore our extensive range of industrial machinery designed for optimal performance.</p>
+          <div className="text-center mb-10 md:mb-16">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-brand-navy mb-4">What We Make</h2>
+            <p className="text-brand-gray text-base sm:text-lg max-w-2xl mx-auto">Explore our range of commercial kitchen equipment, built for daily heavy use.</p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: Cog, title: "CNC Machining", desc: "High-precision automated milling and turning centers." },
-              { icon: Factory, title: "Material Handling", desc: "Conveyors, lifters, and automated storage systems." },
-              { icon: Settings, title: "Manufacturing Automation", desc: "Robotics and integrated assembly line solutions." },
-              { icon: Zap, title: "Custom Fabrication", desc: "Tailored equipment built to your exact specifications." },
+              { icon: Cog, title: "Cooking Equipment", desc: "Burner ranges, Chinese ranges, fryers, griddles and more.", href: "/products/cooking" },
+              { icon: Snowflake, title: "Refrigeration Equipment", desc: "Vertical chillers, freezers, under-counter units and cold rooms.", href: "/products/refrigeration" },
+              { icon: Store, title: "Display Cabinets", desc: "Hot and cold display cabinets, salad studios and live counters.", href: "/products/display-cabinets" },
+              { icon: Layers, title: "Table & Sinks", desc: "Stainless steel work tables, sinks, counters and storage.", href: "/products/table-sinks" },
+              { icon: UtensilsCrossed, title: "Preparation Equipment", desc: "Grinders, peelers, mixers, slicers and vegetable cutters.", href: "/products/preparation" },
+              { icon: Wind, title: "Exhaust Equipment", desc: "Wall-mounted and island exhaust hoods and blower units.", href: "/products/exhaust" },
+              { icon: Factory, title: "Trolleys & Racks", desc: "Service trolleys, dish racks, pot racks and storage racks.", href: "/products/trolley-racks" },
+              { icon: Settings, title: "Island Kitchens", desc: "Island suites planned around your service flow.", href: "/products/island-kitchen" },
+              { icon: Zap, title: "Kitchen Services", desc: "Layout design, LPG pipelines, exhaust ducting and AMC.", href: "/services" },
             ].map((cat, i) => (
               <motion.div 
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="card p-8 group cursor-pointer bg-brand-white"
+                transition={{ delay: (i % 3) * 0.08 }}
               >
+              <Link to={cat.href} className="card p-6 sm:p-8 group block h-full bg-brand-white">
                 <div className="w-14 h-14 bg-brand-light rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-orange group-hover:text-brand-white transition-colors duration-300">
                   <cat.icon className="w-7 h-7 text-brand-navy group-hover:text-brand-white transition-colors" />
                 </div>
                 <h3 className="text-xl font-heading font-bold text-brand-navy mb-3">{cat.title}</h3>
-                <p className="text-brand-gray/80 text-sm mb-6">{cat.desc}</p>
+                <p className="text-brand-gray/80 text-base mb-6">{cat.desc}</p>
                 <span className="text-sm font-semibold text-brand-orange flex items-center gap-1 group-hover:gap-2 transition-all">
                   View Category <ArrowRight className="w-4 h-4" />
                 </span>
+              </Link>
               </motion.div>
             ))}
           </div>
@@ -182,16 +194,16 @@ export default function Home() {
         
         <div className="container-custom relative z-20">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-20"
+            className="mb-12 md:mb-20"
           >
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-white mb-6">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-white mb-4 sm:mb-6">
               Industries We Serve
             </h2>
-            <p className="text-blue-200/70 text-lg max-w-2xl mx-auto font-medium">
-              Providing specialized equipment configurations tailored to the rigorous demands of key sectors.
+            <p className="text-blue-200/75 text-base sm:text-lg max-w-2xl mx-auto font-medium">
+              Equipment and kitchen planning tailored to the demands of each sector.
             </p>
           </motion.div>
           
@@ -215,40 +227,40 @@ export default function Home() {
               {
                 title: "Educational Institutions",
                 icon: GraduationCap,
-                desc: "Educational institutions, a place of utmost diversity. Different backgrounds, different tastes demand an extensive food cuisines. PSR specialises in planning a..."
+                desc: "Schools, colleges and universities serve many tastes at large scale. We plan and equip high-volume kitchens that handle varied menus efficiently."
               },
               {
                 title: "Industrial Canteens",
                 icon: Factory,
-                desc: "Food-serving counters/ stalls or booths, either in a line or allowing arbitrary walking paths. Customers take the food that they desire as they walk along, placing it on a..."
+                desc: "From staff canteens to food courts, we build serving counters and cooking lines designed for fast, smooth service during peak hours."
               },
               {
                 title: "Other Industries",
                 icon: Briefcase,
-                desc: "PSR's market leadership in India is a result of our persistence and dedication in satisfying the needs of our potential customers coming from different..."
+                desc: "Caterers, clubs, malls and other food businesses — tell us your requirement and we will build a kitchen to match."
               }
             ].map((ind, i) => (
               <motion.div 
                 key={i}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.6, ease: "easeOut" }}
-                className="group relative p-8 md:p-10 rounded-2xl border border-white/5 bg-white/[0.02] backdrop-blur-md overflow-hidden hover:bg-white/[0.04] hover:border-white/10 transition-all duration-500 cursor-default"
+                transition={{ delay: (i % 3) * 0.08, duration: 0.5, ease: "easeOut" }}
+                className="group relative p-6 sm:p-8 md:p-10 rounded-2xl border border-white/5 bg-white/[0.02] backdrop-blur-md overflow-hidden hover:bg-white/[0.04] hover:border-white/10 transition-all duration-500 cursor-default"
               >
                 {/* Glow effect on hover */}
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#0B4DA2]/30 to-[#F58220]/20 blur-[40px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-full" />
                 
                 <div className="relative z-10">
-                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center mb-8 border border-white/10 group-hover:border-[#F58220]/30 group-hover:scale-110 transition-all duration-500 shadow-[0_0_20px_rgba(11,77,162,0.1)] group-hover:shadow-[0_0_30px_rgba(245,130,32,0.2)]">
-                    <ind.icon className="w-8 h-8 text-blue-300 group-hover:text-[#F58220] transition-colors duration-500" strokeWidth={1.5} />
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center mb-6 sm:mb-8 border border-white/10 group-hover:border-[#F58220]/30 group-hover:scale-110 transition-all duration-500 shadow-[0_0_20px_rgba(11,77,162,0.1)] group-hover:shadow-[0_0_30px_rgba(245,130,32,0.2)]">
+                    <ind.icon className="w-7 h-7 sm:w-8 sm:h-8 text-blue-300 group-hover:text-[#F58220] transition-colors duration-500" strokeWidth={1.5} />
                   </div>
                   
-                  <h3 className="text-2xl font-heading font-bold text-white mb-4 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-blue-200 transition-all duration-500">
+                  <h3 className="text-xl sm:text-2xl font-heading font-bold text-white mb-3 sm:mb-4 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-blue-200 transition-all duration-500">
                     {ind.title}
                   </h3>
                   
-                  <p className="text-blue-200/60 text-sm md:text-base leading-relaxed group-hover:text-blue-200/90 transition-colors duration-500">
+                  <p className="text-blue-200/75 text-base leading-relaxed group-hover:text-blue-200/95 transition-colors duration-500">
                     {ind.desc}
                   </p>
                 </div>
@@ -258,23 +270,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8. TESTIMONIALS */}
-      <Testimonials />
-
       {/* 9. CTA BANNER */}
-      <section className="py-24 bg-brand-orange text-brand-navy relative overflow-hidden">
+      <section className="py-16 md:py-24 bg-brand-orange text-brand-navy relative overflow-hidden">
         <motion.div 
-          className="absolute -left-20 -bottom-20 w-64 h-64 border-[30px] border-brand-navy/10 rounded-full"
-          animate={{ rotate: -360 }}
-          transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
+          className="absolute -left-20 -bottom-20 w-64 h-64 border-[30px] border-brand-navy/10 rounded-full pointer-events-none"
+          animate={prefersReducedMotion ? undefined : { rotate: -360 }}
+          transition={prefersReducedMotion ? undefined : { repeat: Infinity, duration: 20, ease: "linear" }}
         />
         <div className="container-custom relative z-10 text-center">
-          <h2 className="text-4xl md:text-5xl font-heading font-bold mb-6">Ready to upgrade your production line?</h2>
-          <p className="text-brand-navy/80 text-lg mb-10 max-w-2xl mx-auto font-medium">
-            Consult with our engineering team today to find the perfect machinery configuration for your facility's needs.
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold mb-6">Planning a new kitchen or upgrading yours?</h2>
+          <p className="text-brand-navy/85 text-base sm:text-lg mb-8 sm:mb-10 max-w-2xl mx-auto font-medium">
+            Talk to our team for a quote, a layout suggestion, or a service visit.
           </p>
-          <Link to="/contact" className="btn-primary bg-brand-navy text-brand-white hover:bg-brand-dark shadow-xl hover:shadow-2xl">
-            Contact Sales Team
+          <Link to="/contact" className="btn-primary w-full sm:w-auto bg-brand-navy text-brand-white hover:bg-brand-dark shadow-xl hover:shadow-2xl">
+            Get a Free Quote
           </Link>
         </div>
       </section>

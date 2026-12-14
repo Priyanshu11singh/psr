@@ -10,40 +10,40 @@ type Reason = {
 
 const reasons: Reason[] = [
   {
-    title: "Precision engineering",
+    title: "Built to last in daily use",
     description:
-      "Every component is machined to ±0.01mm tolerance and verified through first-article inspection before it leaves the shop floor.",
+      "Commercial kitchens run for long hours. Our equipment is made from sturdy, kitchen-grade materials and built to handle that routine.",
     icon: Target,
   },
   {
-    title: "On-time, on-budget delivery",
+    title: "Custom-made for your kitchen",
     description:
-      "94% of orders ship within 48 hours of the confirmed date — the same figure we lock into your contract at sign-off.",
-    icon: Clock,
+      "Every kitchen is different. We manufacture to your menu, space and workflow instead of forcing a standard model.",
+    icon: Cpu,
   },
   {
-    title: "One engineer, start to finish",
+    title: "Planning, supply and installation",
     description:
-      "A single technical contact stays assigned to your account from quotation through commissioning. No call-centre handoffs.",
-    icon: Users,
-  },
-  {
-    title: "We walk the floor before we quote",
-    description:
-      "Layout, load capacity, and utility requirements get mapped on-site before a single machine is specified.",
+      "Layout design, LPG pipeline, exhaust ducting and fresh-air systems from one team, so nothing falls between suppliers.",
     icon: ClipboardCheck,
   },
   {
-    title: "A shared project log",
+    title: "One point of contact",
     description:
-      "Fabrication stage, QC checkpoints, and shipping status are visible to you in real time, updated at every milestone.",
-    icon: Eye,
+      "A single contact for your enquiry, quotation and installation, so you always know who to call.",
+    icon: Users,
   },
   {
-    title: "5-axis CNC, in-house metrology",
+    title: "After-sales support & AMC",
     description:
-      "Robotic welding cells and calibrated measurement labs keep tolerances tight without adding to your lead time.",
-    icon: Cpu,
+      "Scheduled service plans and prompt support keep your kitchen running without worries.",
+    icon: Clock,
+  },
+  {
+    title: "Trusted by leading names",
+    description:
+      "We have supplied kitchens for hospitals, hotels and restaurant brands across India.",
+    icon: Eye,
   },
 ];
 
@@ -51,64 +51,42 @@ export default function WhyChooseUs() {
   return (
     <section className="bg-white">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2">
-        {/* Left: image panel with integrated heading + annotation callouts */}
+        {/* Left: image panel with integrated heading */}
         <motion.div
-          initial={{ opacity: 0, clipPath: 'inset(0 0 0 100%)' }}
-          whileInView={{ opacity: 1, clipPath: 'inset(0 0 0 0%)' }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative h-[440px] lg:sticky lg:top-8 lg:self-start lg:h-[620px] overflow-hidden"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="relative h-[280px] sm:h-[380px] lg:sticky lg:top-24 lg:self-start lg:h-[620px] overflow-hidden"
         >
           <img
             src={whyImage}
-            alt="CNC machining in progress at a PSR Equipment production facility"
+            alt="Commercial kitchen exhaust system installed by PSR Equipment"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#08386E] via-[#08386E]/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#08386E] via-[#08386E]/35 to-transparent" />
 
-          {/* datum / registration marks — technical drawing motif */}
-          <div className="absolute top-6 left-6 w-4 h-4 border border-white/50 rounded-full flex items-center justify-center">
-            <div className="w-px h-2 bg-white/50 absolute" />
-            <div className="h-px w-2 bg-white/50 absolute" />
-          </div>
-          <div className="absolute bottom-6 right-6 w-4 h-4 border border-white/30 rounded-full flex items-center justify-center">
-            <div className="w-px h-2 bg-white/30 absolute" />
-            <div className="h-px w-2 bg-white/30 absolute" />
-          </div>
-
-          {/* annotation callouts with leader lines */}
-          <div className="hidden md:flex absolute top-16 right-8 items-center gap-2">
-            <span className="font-mono text-[11px] tracking-wide text-white/90 bg-[#08386E]/60 backdrop-blur-sm px-2 py-1 rounded-sm">
-              ±0.01mm tolerance
-            </span>
-            <div className="w-8 h-px bg-white/60" />
-          </div>
-          <div className="hidden md:flex absolute bottom-28 left-8 items-center gap-2">
-            <div className="w-8 h-px bg-white/60" />
-            <span className="font-mono text-[11px] tracking-wide text-white/90 bg-[#08386E]/60 backdrop-blur-sm px-2 py-1 rounded-sm">
-              ISO 9001:2015 certified
-            </span>
-          </div>
-
-          <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-10">
-            <h2 className="font-heading font-bold text-white text-3xl md:text-4xl leading-[1.1] max-w-sm">
-              Why manufacturers choose PSR
+          <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 lg:p-10">
+            <h2 className="font-heading font-bold text-white text-2xl sm:text-3xl md:text-4xl leading-[1.1] max-w-sm">
+              Why kitchens choose PSR
             </h2>
           </div>
         </motion.div>
 
         {/* Right: reasons as spec-plate rows */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col justify-center px-6 md:px-12 py-12 lg:py-8"
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col justify-center px-4 sm:px-6 md:px-12 py-8 sm:py-12 lg:py-8"
         >
           {reasons.map((reason, idx) => (
             <div
               key={reason.title}
-              className={`group flex items-start gap-5 py-6 transition-colors duration-300 hover:bg-[#F1F5F9]/60 -mx-4 px-4 rounded-sm ${idx !== reasons.length - 1 ? 'border-b border-[#E2E8F0]' : ''
+              className={`group flex items-start gap-4 sm:gap-5 py-5 sm:py-6 transition-colors duration-300 hover:bg-[#F1F5F9]/60 px-2 sm:px-4 rounded-sm ${idx !== reasons.length - 1 ? 'border-b border-[#E2E8F0]' : ''
                 }`}
             >
               {/* icon plate — cut top-right corner echoes the PSR logo's angled geometry */}
@@ -125,7 +103,7 @@ export default function WhyChooseUs() {
                 <h3 className="font-heading font-bold text-[#0B4DA2] text-lg mb-1.5">
                   {reason.title}
                 </h3>
-                <p className="text-[#64748B] text-sm leading-relaxed max-w-md">
+                <p className="text-[#64748B] text-base leading-relaxed max-w-md">
                   {reason.description}
                 </p>
               </div>

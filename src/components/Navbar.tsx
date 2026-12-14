@@ -2,13 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { site, whatsappLink } from '../config/site';
 import logoImg from '../assets/images/logo.jpeg';
 
-const WHATSAPP_NUMBER = '918860911878'; // country code + number, no + or spaces
-const WHATSAPP_DISPLAY = '+91 88609 11878';
-const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  'Hi, I want to know more about your commercial kitchen equipment.'
-)}`;
+const WHATSAPP_DISPLAY = site.phoneDisplay;
+const WHATSAPP_LINK = whatsappLink();
 
 function WhatsAppIcon({ className = 'w-6 h-6' }: { className?: string }) {
   return (
@@ -48,10 +46,8 @@ const servicesMenu = [
 
 const resourcesMenu = [
   { label: 'Company / About Us', href: '/about' },
-  { label: 'Quality Policies & Certifications', href: '/certifications' },
-  { label: 'Projects / Portfolio', href: '/projects' },
-  { label: 'News & Events', href: '/news' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Industries We Serve', href: '/industries' },
+  { label: 'Contact Us', href: '/contact' },
 ];
 
 // Helper hooks
@@ -95,6 +91,16 @@ export default function Navbar() {
     setActiveDropdown(null);
   }, [location]);
 
+  // Lock background scroll while mobile menu is open
+  useEffect(() => {
+    if (!isOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [isOpen]);
+
   // Handle escape key
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
@@ -114,10 +120,10 @@ export default function Navbar() {
       }`}
       ref={navRef}
     >
-      <div className="container-custom flex items-center justify-between">
+      <div className="container-custom flex items-center justify-between gap-2">
         {/* Logo */}
-        <Link to="/" className="flex items-center group z-50 relative">
-          <img src={logoImg} alt="PSR Logo" className="h-10 w-auto object-contain" />
+        <Link to="/" className="flex items-center group z-50 relative min-h-[44px] shrink-0">
+          <img src={logoImg} alt="PSR Logo" className="h-9 sm:h-10 max-w-[160px] sm:max-w-none w-auto object-contain" decoding="async" />
         </Link>
 
         {/* Desktop Nav */}
@@ -128,7 +134,10 @@ export default function Navbar() {
             onMouseEnter={() => setActiveDropdown('products')}
             onMouseLeave={() => setActiveDropdown(null)}
           >
-            <button className="flex items-center gap-1 text-sm font-heading font-medium text-[#0F172A] hover:text-[#F58220] transition-colors py-2 cursor-pointer">
+            <button
+              type="button"
+              className="flex items-center gap-1 min-h-[44px] text-sm font-heading font-medium text-[#0F172A] hover:text-[#F58220] transition-colors py-2 cursor-pointer"
+            >
               Products <ChevronDown className="w-4 h-4" />
             </button>
             <AnimatePresence>
@@ -159,10 +168,10 @@ export default function Navbar() {
                       {/* Featured Column */}
                       <div className="bg-gray-50 rounded-lg p-6 flex flex-col justify-center items-start border border-gray-100">
                         <h4 className="font-heading font-bold text-[#0F172A] mb-2 text-lg">
-                          PSR Machinery Solutions
+                          PSR Kitchen Solutions
                         </h4>
                         <p className="text-sm text-gray-600 mb-6">
-                          Discover our complete range of high-performance industrial equipment.
+                          Explore our complete range of commercial kitchen equipment.
                         </p>
                         <Link
                           to="/products"
@@ -184,7 +193,10 @@ export default function Navbar() {
             onMouseEnter={() => setActiveDropdown('services')}
             onMouseLeave={() => setActiveDropdown(null)}
           >
-            <button className="flex items-center gap-1 text-sm font-heading font-medium text-[#0F172A] hover:text-[#F58220] transition-colors py-2 cursor-pointer">
+            <button
+              type="button"
+              className="flex items-center gap-1 min-h-[44px] text-sm font-heading font-medium text-[#0F172A] hover:text-[#F58220] transition-colors py-2 cursor-pointer"
+            >
               Services <ChevronDown className="w-4 h-4" />
             </button>
             <AnimatePresence>
@@ -219,7 +231,10 @@ export default function Navbar() {
             onMouseEnter={() => setActiveDropdown('resources')}
             onMouseLeave={() => setActiveDropdown(null)}
           >
-            <button className="flex items-center gap-1 text-sm font-heading font-medium text-[#0F172A] hover:text-[#F58220] transition-colors py-2 cursor-pointer">
+            <button
+              type="button"
+              className="flex items-center gap-1 min-h-[44px] text-sm font-heading font-medium text-[#0F172A] hover:text-[#F58220] transition-colors py-2 cursor-pointer"
+            >
               Resources <ChevronDown className="w-4 h-4" />
             </button>
             <AnimatePresence>
@@ -251,7 +266,7 @@ export default function Navbar() {
           <NavLink
             to="/contact"
             className={({ isActive }) =>
-              `text-sm font-heading font-medium transition-colors py-2 ${
+              `min-h-[44px] inline-flex items-center text-sm font-heading font-medium transition-colors py-2 ${
                 isActive ? 'text-[#F58220]' : 'text-[#0F172A] hover:text-[#F58220]'
               }`
             }
@@ -266,7 +281,7 @@ export default function Navbar() {
             href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="wa-shake w-11 h-11 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:bg-[#128C7E] transition-colors shadow-md"
+            className="wa-shake w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:bg-[#128C7E] transition-colors shadow-md"
             aria-label={`Chat on WhatsApp ${WHATSAPP_DISPLAY}`}
             title={WHATSAPP_DISPLAY}
           >
@@ -274,7 +289,7 @@ export default function Navbar() {
           </a>
           <Link
             to="/contact"
-            className="px-6 py-2.5 bg-[#F58220] text-white font-bold rounded hover:bg-[#D66C0F] transition-colors shadow-md text-sm tracking-wide uppercase"
+            className="min-h-[44px] inline-flex items-center px-6 py-2.5 bg-[#F58220] text-white font-bold rounded hover:bg-[#D66C0F] transition-colors shadow-md text-sm tracking-wide uppercase"
           >
             Get a Quote
           </Link>
@@ -282,9 +297,11 @@ export default function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
-          className="lg:hidden text-[#0F172A] p-2 -mr-2 relative z-50"
+          type="button"
+          className="lg:hidden text-[#0F172A] min-w-[44px] min-h-[44px] inline-flex items-center justify-center -mr-2 relative z-50"
           onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
         >
           {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -297,14 +314,15 @@ export default function Navbar() {
             initial={{ opacity: 0, x: '100%' }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
-            transition={{ type: 'spring', bounce: 0, duration: 0.4 }}
-            className="fixed inset-0 top-0 left-0 w-full h-[100dvh] bg-white z-40 lg:hidden flex flex-col pt-20 pb-6 px-4 overflow-y-auto"
+            transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
+            className="fixed inset-0 top-0 left-0 w-full h-[100dvh] bg-white z-40 lg:hidden flex flex-col pt-20 pb-[max(1.5rem,env(safe-area-inset-bottom))] px-4 overflow-y-auto"
           >
-            <div className="flex-grow flex flex-col gap-2">
+            <div className="flex-grow flex flex-col gap-1">
               {/* Mobile Products Accordion */}
-              <div className="border-b border-gray-100 py-2">
+              <div className="border-b border-gray-100 py-1">
                 <button
-                  className="flex items-center justify-between w-full text-left font-heading font-medium text-lg text-[#0F172A]"
+                  type="button"
+                  className="flex items-center justify-between w-full min-h-[44px] text-left font-heading font-medium text-lg text-[#0F172A]"
                   onClick={() =>
                     setActiveDropdown(activeDropdown === 'mobile-products' ? null : 'mobile-products')
                   }
@@ -324,14 +342,20 @@ export default function Navbar() {
                       exit={{ height: 0, opacity: 0 }}
                       className="overflow-hidden"
                     >
-                      <div className="py-4 pl-4 flex flex-col gap-4">
+                      <div className="py-2 pl-4 flex flex-col">
+                        <Link
+                          to="/products"
+                          className="min-h-[44px] flex items-center text-sm font-semibold text-[#F58220] border-b border-gray-100"
+                        >
+                          View All Products
+                        </Link>
                         {productsMenu.map((col, idx) => (
-                          <div key={idx} className="flex flex-col gap-0">
+                          <div key={idx} className="flex flex-col">
                             {col.map((item, i) => (
                               <Link
                                 key={i}
                                 to={item.href}
-                                className="text-sm font-medium text-gray-700 hover:text-[#F58220] py-3 border-b border-gray-100 last:border-0"
+                                className="min-h-[44px] flex items-center text-sm font-medium text-gray-700 hover:text-[#F58220] border-b border-gray-100 last:border-0"
                               >
                                 {item.label}
                               </Link>
@@ -345,9 +369,10 @@ export default function Navbar() {
               </div>
 
               {/* Mobile Services Accordion */}
-              <div className="border-b border-gray-100 py-2">
+              <div className="border-b border-gray-100 py-1">
                 <button
-                  className="flex items-center justify-between w-full text-left font-heading font-medium text-lg text-[#0F172A]"
+                  type="button"
+                  className="flex items-center justify-between w-full min-h-[44px] text-left font-heading font-medium text-lg text-[#0F172A]"
                   onClick={() =>
                     setActiveDropdown(activeDropdown === 'mobile-services' ? null : 'mobile-services')
                   }
@@ -367,12 +392,12 @@ export default function Navbar() {
                       exit={{ height: 0, opacity: 0 }}
                       className="overflow-hidden"
                     >
-                      <ul className="py-4 pl-4 space-y-3">
+                      <ul className="py-2 pl-4">
                         {servicesMenu.map((item, idx) => (
                           <li key={idx}>
                             <Link
                               to={item.href}
-                              className="text-sm font-medium text-gray-700 hover:text-[#F58220]"
+                              className="min-h-[44px] flex items-center text-sm font-medium text-gray-700 hover:text-[#F58220]"
                             >
                               {item.label}
                             </Link>
@@ -385,9 +410,10 @@ export default function Navbar() {
               </div>
 
               {/* Mobile Resources Accordion */}
-              <div className="border-b border-gray-100 py-2">
+              <div className="border-b border-gray-100 py-1">
                 <button
-                  className="flex items-center justify-between w-full text-left font-heading font-medium text-lg text-[#0F172A]"
+                  type="button"
+                  className="flex items-center justify-between w-full min-h-[44px] text-left font-heading font-medium text-lg text-[#0F172A]"
                   onClick={() =>
                     setActiveDropdown(activeDropdown === 'mobile-resources' ? null : 'mobile-resources')
                   }
@@ -407,12 +433,12 @@ export default function Navbar() {
                       exit={{ height: 0, opacity: 0 }}
                       className="overflow-hidden"
                     >
-                      <ul className="py-4 pl-4 space-y-3">
+                      <ul className="py-2 pl-4">
                         {resourcesMenu.map((item, idx) => (
                           <li key={idx}>
                             <Link
                               to={item.href}
-                              className="text-sm font-medium text-gray-700 hover:text-[#F58220]"
+                              className="min-h-[44px] flex items-center text-sm font-medium text-gray-700 hover:text-[#F58220]"
                             >
                               {item.label}
                             </Link>
@@ -424,8 +450,8 @@ export default function Navbar() {
                 </AnimatePresence>
               </div>
 
-              <div className="py-2">
-                <Link to="/contact" className="block w-full font-heading font-medium text-lg text-[#0F172A]">
+              <div className="py-1">
+                <Link to="/contact" className="min-h-[44px] flex items-center w-full font-heading font-medium text-lg text-[#0F172A]">
                   Contact
                 </Link>
               </div>
@@ -435,7 +461,7 @@ export default function Navbar() {
             <div className="pt-6 border-t border-gray-100 flex flex-col gap-3">
               <Link
                 to="/contact"
-                className="w-full py-3.5 bg-[#F58220] text-white font-bold uppercase tracking-wide rounded hover:bg-[#D66C0F] transition-colors shadow-md text-center text-sm"
+                className="w-full min-h-[48px] flex items-center justify-center py-3.5 bg-[#F58220] text-white font-bold uppercase tracking-wide rounded hover:bg-[#D66C0F] transition-colors shadow-md text-center text-sm"
               >
                 Get a Quote
               </Link>
@@ -443,7 +469,7 @@ export default function Navbar() {
                 href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 bg-[#25D366] text-white font-bold uppercase tracking-wide rounded hover:bg-[#128C7E] transition-colors shadow-md text-center flex items-center justify-center gap-2 text-sm"
+                className="w-full min-h-[48px] py-3.5 bg-[#25D366] text-white font-bold uppercase tracking-wide rounded hover:bg-[#128C7E] transition-colors shadow-md text-center flex items-center justify-center gap-2 text-sm"
               >
                 <WhatsAppIcon className="w-5 h-5" />
                 WhatsApp {WHATSAPP_DISPLAY}

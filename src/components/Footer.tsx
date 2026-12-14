@@ -1,3 +1,4 @@
+import { site } from '../config/site';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Check, ChevronRight, ArrowUp } from 'lucide-react';
 import logoImg from '../assets/images/logo.jpeg';
@@ -26,8 +27,11 @@ const productLinks: FooterLink[] = [
   { label: 'Commercial Kitchen Equipment', to: '/products' },
   { label: 'Cooking Equipment', to: '/products/cooking' },
   { label: 'Refrigeration Equipment', to: '/products/refrigeration' },
-  { label: 'Stainless Steel Equipment', to: '/products/table-sinks' },
-  { label: 'Kitchen Storage & Racks', to: '/products/trolley-racks' },
+  { label: 'Display Cabinets', to: '/products/display-cabinets' },
+  { label: 'Table & Sinks', to: '/products/table-sinks' },
+  { label: 'Preparation Equipment', to: '/products/preparation' },
+  { label: 'Exhaust Equipment', to: '/products/exhaust' },
+  { label: 'Trolley & Racks', to: '/products/trolley-racks' },
 ];
 
 function FooterHeading({ children }: { children: React.ReactNode }) {
@@ -41,14 +45,14 @@ function FooterHeading({ children }: { children: React.ReactNode }) {
 
 function LinkList({ links }: { links: FooterLink[] }) {
   return (
-    <ul className="space-y-3">
+    <ul className="space-y-1">
       {links.map((l) => (
         <li key={l.label}>
           <Link
             to={l.to}
-            className="group inline-flex items-center gap-1.5 text-white/75 hover:text-brand-orange transition-all duration-200"
+            className="group min-h-[44px] inline-flex items-center gap-1.5 text-white/75 hover:text-brand-orange transition-all duration-200"
           >
-            <ChevronRight className="w-4 h-4 text-brand-orange opacity-60 group-hover:translate-x-1 group-hover:opacity-100 transition-all duration-200" />
+            <ChevronRight className="w-4 h-4 text-brand-orange opacity-60 group-hover:translate-x-1 group-hover:opacity-100 transition-all duration-200 shrink-0" />
             <span>{l.label}</span>
           </Link>
         </li>
@@ -84,7 +88,7 @@ export default function Footer() {
 
       {/* Highlights */}
       <div className="border-b border-white/10 bg-black/10">
-        <div className="container-custom py-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="container-custom py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {highlights.map((item) => (
             <div key={item} className="flex items-center gap-3 text-sm font-semibold">
               <span className="w-7 h-7 rounded-full bg-brand-orange/20 flex items-center justify-center shrink-0">
@@ -97,12 +101,12 @@ export default function Footer() {
       </div>
 
       {/* Main columns */}
-      <div className="container-custom pt-16 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.3fr] gap-12">
+      <div className="container-custom pt-12 md:pt-16 pb-10 md:pb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.3fr] gap-10 lg:gap-12">
           {/* Brand */}
           <div>
             <Link to="/" className="inline-block mb-5 bg-white p-2 rounded-lg shadow-lg">
-              <img src={logoImg} alt="PSR Equipment Logo" className="h-10 w-auto object-contain" />
+              <img src={logoImg} alt="PSR Equipment Logo" className="h-10 w-auto object-contain" loading="lazy" decoding="async" />
             </Link>
             <h3 className="font-heading font-bold text-xl mb-1">PSR Equipment</h3>
             <p className="text-brand-orange text-sm font-semibold mb-4">
@@ -129,24 +133,29 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <FooterHeading>Contact Us</FooterHeading>
-            <ul className="space-y-5">
+            <ul className="space-y-4">
               <ContactItem icon={<Phone className="w-5 h-5" />}>
-                <a href="tel:+918860911878" className="hover:text-brand-orange transition-colors">
-                  +91 88609 11878
+                <a href={`tel:${site.phoneTel}`} className="min-h-[44px] inline-flex items-center hover:text-brand-orange transition-colors">
+                  {site.phoneDisplay}
                 </a>
               </ContactItem>
               <ContactItem icon={<Mail className="w-5 h-5" />}>
                 <a
-                  href="mailto:psrequipments@gmail.com"
-                  className="hover:text-brand-orange transition-colors break-all"
+                  href={`mailto:${site.email}`}
+                  className="min-h-[44px] inline-flex items-center hover:text-brand-orange transition-colors break-all"
                 >
-                  psrequipments@gmail.com
+                  {site.email}
                 </a>
               </ContactItem>
               <ContactItem icon={<MapPin className="w-5 h-5" />}>
-                669/5, Sarurpur – 121005,
-                <br />
-                Haryana, India
+                <span className="break-words">
+                  {site.addressLines.map((line, i) => (
+                    <span key={line}>
+                      {line}
+                      {i < site.addressLines.length - 1 && <br />}
+                    </span>
+                  ))}
+                </span>
               </ContactItem>
             </ul>
           </div>
@@ -155,16 +164,16 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="bg-black/25 border-t border-white/10">
-        <div className="container-custom py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
+        <div className="container-custom pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
           <p className="text-white/65 text-center md:text-left">
             © 2026 PSR Equipment. All Rights Reserved.
           </p>
-          <p className="text-brand-orange font-semibold italic">Better Kitchen… Better Business…</p>
-          <div className="flex items-center gap-5 text-white/65">
-            <Link to="/privacy-policy" className="hover:text-white transition-colors">
+          <p className="text-brand-orange font-semibold italic text-center">Better Kitchen… Better Business…</p>
+          <div className="flex flex-wrap items-center justify-center gap-5 text-white/65">
+            <Link to="/privacy-policy" className="min-h-[44px] inline-flex items-center hover:text-white transition-colors">
               Privacy Policy
             </Link>
-            <Link to="/terms" className="hover:text-white transition-colors">
+            <Link to="/terms" className="min-h-[44px] inline-flex items-center hover:text-white transition-colors">
               Terms & Conditions
             </Link>
           </div>
@@ -176,7 +185,7 @@ export default function Footer() {
         type="button"
         onClick={scrollToTop}
         aria-label="Back to top"
-        className="absolute right-6 -top-5 md:top-auto md:bottom-20 w-11 h-11 rounded-full bg-white text-brand-navy shadow-lg flex items-center justify-center hover:bg-brand-orange hover:text-white transition-colors"
+        className="absolute right-4 sm:right-6 -top-5 md:top-auto md:bottom-20 w-11 h-11 rounded-full bg-white text-brand-navy shadow-lg flex items-center justify-center hover:bg-brand-orange hover:text-white transition-colors"
       >
         <ArrowUp className="w-5 h-5" />
       </button>
