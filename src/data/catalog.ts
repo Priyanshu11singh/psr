@@ -43,17 +43,15 @@ import sixDrawerUnderCounterRefrigeratorImg from '../assets/product/six-drawer-u
 import iceCubeMachineImg from '../assets/product/ice-cube-machine-no-logo.webp';
 import barRefrigeratorImg from '../assets/product/bar-refrigerator-no-logo.webp';
 import refrigeratedDisplayShowcaseImg from '../assets/product/refrigerated-display-showcase-no-logo.webp';
-import refrigeratedDisplayCounterImg from '../assets/product/refrigerated-display-counter-no-logo.webp';
+import refrigeratedDisplayCounterImg from '../../docs/psr-updated/src/assets/product/refrigerated-display-counter.webp';
 import hotDisplayCabinetImg from '../assets/product/hot-display-cabinet-no-logo.webp';
 import coldDisplayCabinetImg from '../assets/product/cold-display-cabinet-no-logo.webp';
 import coldDisplayCabinet2Img from '../assets/product/cold-display-cabinet.webp';
-import iceCreamDisplayFreezerImg from '../assets/product/ice-cream-display-freezer-no-logo.webp';
-import chaatDisplayCounterImg from '../assets/product/chaat-display-counter-no-logo.webp';
 import kulfiShowcaseImg from '../assets/product/kulfi-showcase-no-logo.webp';
 import sweetCornMomosCounterImg from '../assets/product/sweet-corn-momos-counter-no-logo.webp';
-import sweetCornCounterImg from '../assets/product/sweet-corn-counter-no-logo.webp';
+import sweetCornCounterImg from '../../docs/psr-updated/src/assets/product/commercial-food-service-machine.webp';
 import kulfiCounterImg from '../assets/product/kulfi-counter-no-logo.webp';
-import pastaLiveCounterImg from '../assets/product/pasta-live-counter-no-logo.webp';
+import pastaLiveCounterImg from '../../docs/psr-updated/src/assets/product/pasta-live-cart-modern-design.webp';
 import wallMountedExhaustHoodImg from '../assets/product/wall-mounted-exhaust-hood-no-logo.webp';
 import exhaustHoodIslandTypeImg from '../assets/product/exhaust-hood-island-type-no-logo.webp';
 import exhaustHoodImg from '../assets/product/exhaust-hood-no-logo.webp';
@@ -171,8 +169,6 @@ export const displayCabinetsProducts: Product[] = [
   { name: 'Hot Display Cabinet', image: hotDisplayCabinetImg },
   { name: 'Cold Display Cabinet', image: coldDisplayCabinetImg },
   { name: 'Cold Display Cabinet 2', image: coldDisplayCabinet2Img },
-  { name: 'Ice Cream Display Freezer', image: iceCreamDisplayFreezerImg },
-  { name: 'Chaat Display Counter', image: chaatDisplayCounterImg },
   { name: 'Kulfi Showcase', image: kulfiShowcaseImg },
   { name: 'Sweet Corn & Momos Counter', image: sweetCornMomosCounterImg },
   { name: 'Sweet Corn Counter', image: sweetCornCounterImg },

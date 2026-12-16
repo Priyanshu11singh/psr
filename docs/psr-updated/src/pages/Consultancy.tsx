@@ -30,10 +30,10 @@ export default function Consultancy() {
       {/* Main Content */}
       <section className="container-custom py-16">
         <div className="flex flex-col lg:flex-row gap-12">
-          
+
           {/* Left Content */}
           <div className="w-full lg:w-2/3">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -41,7 +41,7 @@ export default function Consultancy() {
             >
               <h2 className="text-3xl font-heading font-bold text-brand-navy mb-6">Navigating the Future of Foodservice</h2>
               <p className="mb-6">
-                Ready to establish or upgrade your commercial kitchen, but unsure how to integrate the rapid technological shifts of the mid-2020s? We can help. We understand that in 2026, a foodservice establishment is no longer just a room with equipment—it is a highly calibrated, data-driven ecosystem. 
+                Ready to establish or upgrade your commercial kitchen, but unsure how to integrate the rapid technological shifts of the mid-2020s? We can help. We understand that in 2026, a foodservice establishment is no longer just a room with equipment—it is a highly calibrated, data-driven ecosystem.
               </p>
               <p className="mb-8">
                 Equipped with decades of legacy experience combined with cutting-edge spatial analytics, our senior commercial kitchen consultants design customized environments that exceed modern standards of energy efficiency, automated quality control, and strict global compliance.
@@ -84,15 +84,8 @@ export default function Consultancy() {
                 Request a Consultation <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-            
-            <div className="bg-brand-navy rounded-2xl shadow-sm p-8 text-white relative overflow-hidden group">
-              <div className="absolute inset-0 bg-brand-orange/10 transform scale-0 group-hover:scale-100 transition-transform duration-700 rounded-full blur-3xl"></div>
-              <h3 className="text-xl font-heading font-bold mb-4 relative z-10">Download Our 2026 Vision Brochure</h3>
-              <p className="text-white/80 mb-6 relative z-10 text-sm">Explore our latest methodologies in sustainable and automated kitchen designs.</p>
-              <button className="border border-white/30 hover:bg-white hover:text-brand-navy text-white px-6 py-3 rounded-lg font-medium transition-colors w-full relative z-10">
-                Download PDF
-              </button>
-            </div>
+
+
           </aside>
 
         </div>
