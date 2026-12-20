@@ -8,10 +8,10 @@ import griddlePlateImg from '../assets/product/griddle-plate.webp';
 import doubleDeepFatFryerImg from '../assets/product/double-deep-fat fryer.webp';
 import salamanderImg from '../assets/product/salamander.webp';
 import hotDogTrolleyImg from '../assets/product/hot-dog-trolley.webp';
-import masalaTrolleyImg from '../assets/product/masala.webp';
-import platformTrolleyImg from '../assets/product/platform-trolley20200415421.webp';
-import bussingCartImg from '../assets/product/bussing-cart20200415425.webp';
-import teaServiceTrolleyImg from '../assets/product/tea-service-trolley20200415430.webp';
+import masalaTrolleyImg from '../assets/product/masala-trolley.webp';
+import platformTrolleyImg from '../assets/product/platform-trolley.webp';
+import bussingCartImg from '../assets/product/bussing-cart.webp';
+import teaServiceTrolleyImg from '../assets/product/tea-service-trolley.webp';
 import luggageTrolleyImg from '../assets/product/luggage-trolley20200415435.webp';
 import gnPanTrolleyImg from '../assets/product/gn-pan-trolley20200415450.webp';
 import plateRack1Img from '../assets/product/plate-rack120200415455.webp';
@@ -28,48 +28,34 @@ import islandSuitesNewSideAImg from '../assets/product/island-suites-new-side-a.
 import islandSuitesNewSideBImg from '../assets/product/island-suites-new-side-b.webp';
 import commercialRefrigeratedPrepCounterImg from '../assets/product/commercial-refrigerated-prep-counter.webp';
 import underCounterRefrigeratorImg from '../assets/product/under-counter-refrigerator-no-logo.webp';
-import underCounterBarChillerImg from '../assets/product/under-counter-bar-chiller-no-logo.webp';
 import glassDoorRefrigeratorImg from '../assets/product/glass-door-refrigerator-no-logo.webp';
-import fourDoorRefrigeratorImg from '../assets/product/four-door-refrigerator-no-logo.webp';
 import twoDoorRefrigeratorImg from '../assets/product/two-door-refrigerator-no-logo.webp';
 import fourDoorRefrigeratorsImg from '../assets/product/four-door-refrigerators-no-logo.webp';
-import sixDoorRefrigeratorImg from '../assets/product/six-door-refrigerator-no-logo.webp';
 import waterCoolerImg from '../assets/product/water-cooler-no-logo.webp';
-import iceMakerImg from '../assets/product/ice-maker-no-logo.webp';
 import ambientBainMarieImg from '../assets/product/ambient-bain-marie-no-logo.webp';
-import refrigeratedShowcaseImg from '../assets/product/refrigerated-showcase-no-logo.webp';
 import coldRoomImg from '../assets/product/cold-room-no-logo.webp';
-import sixDrawerUnderCounterRefrigeratorImg from '../assets/product/six-drawer-under-counter-refrigerator-no-logo.webp';
-import iceCubeMachineImg from '../assets/product/ice-cube-machine-no-logo.webp';
 import barRefrigeratorImg from '../assets/product/bar-refrigerator-no-logo.webp';
-import refrigeratedDisplayShowcaseImg from '../assets/product/refrigerated-display-showcase-no-logo.webp';
-import refrigeratedDisplayCounterImg from '../../docs/psr-updated/src/assets/product/refrigerated-display-counter.webp';
-import hotDisplayCabinetImg from '../assets/product/hot-display-cabinet-no-logo.webp';
-import coldDisplayCabinetImg from '../assets/product/cold-display-cabinet-no-logo.webp';
-import coldDisplayCabinet2Img from '../assets/product/cold-display-cabinet.webp';
-import kulfiShowcaseImg from '../assets/product/kulfi-showcase-no-logo.webp';
-import sweetCornMomosCounterImg from '../assets/product/sweet-corn-momos-counter-no-logo.webp';
-import sweetCornCounterImg from '../../docs/psr-updated/src/assets/product/commercial-food-service-machine.webp';
-import kulfiCounterImg from '../assets/product/kulfi-counter-no-logo.webp';
-import pastaLiveCounterImg from '../../docs/psr-updated/src/assets/product/pasta-live-cart-modern-design.webp';
-import wallMountedExhaustHoodImg from '../assets/product/wall-mounted-exhaust-hood-no-logo.webp';
-import exhaustHoodIslandTypeImg from '../assets/product/exhaust-hood-island-type-no-logo.webp';
-import exhaustHoodImg from '../assets/product/exhaust-hood-no-logo.webp';
+import ambientDisplayCounterImg from '../assets/product/ambient-display-counter-straight-glass.webp';
+import hotDisplayCounterImg from '../assets/product/hot-display-counter-straight-glass.webp';
+import kulfiDisplayCounterImg from '../assets/product/kulfi-display-counter-straight-glass.webp';
+import iceCreamDisplayCounterImg from '../assets/product/ice-cream-display-counter-straight-glass.webp';
+import saladStraightDisplayCounterImg from '../assets/product/salad-display-counter-straight-glass.webp';
+import wallMountedExhaustHoodImg from '../assets/product/wall-mounted-exhaust-hood.webp';
+import exhaustHoodIslandTypeImg from '../assets/product/exhaust-hood-island-type.webp';
+import exhaustHoodImg from '../assets/product/exhaust-hood.webp';
 import freshAirCentrifugalBlowerUnitImg from '../assets/product/fresh-air-centrifugal-blower-unit-no-logo.webp';
-import tableWithTwoUnderShelvesImg from '../assets/product/table-with-two-under-shelves-no-logo.webp';
-import cleanDishTableImg from '../assets/product/clean-dish-table-no-logo.webp';
-import spreaderTableImg from '../assets/product/spreader-table-no-logo.webp';
-import workingTableImg from '../assets/product/working-table-no-logo.webp';
-import workTableWithGraniteTopImg from '../assets/product/work-table-with-granite-top-no-logo.webp';
-import detachableWorkingTableImg from '../assets/product/detachable-working-table-no-logo.webp';
-import stainlessSteelDustbinCabinetImg from '../assets/product/stainless-steel-dustbin-cabinet-no-logo.webp';
+import tableWithTwoUnderShelvesImg from '../assets/product/table-with-two-under-shelves.webp';
+import cleanDishTableImg from '../assets/product/clean-dish-table.webp';
+import spreaderTableImg from '../assets/product/spreader-table.webp';
+import workingTableImg from '../assets/product/working-table.webp';
+import workTableWithGraniteTopImg from '../assets/product/work-table-with-granite-top.webp';
+import detachableWorkingTableImg from '../assets/product/detachable-working-table.webp';
+import stainlessSteelDustbinCabinetImg from '../assets/product/stainless-steel-dustbin-cabinet.webp';
 import wallMountedStainlessSteelCabinetImg from '../assets/product/wall-mounted-stainless-steel-cabinet-no-logo.webp';
 import stainlessSteelWorkCounterWithDoorsImg from '../assets/product/stainless-steel-work-counter-with-doors-no-logo.webp';
 import dirtyDishLandingTableImg from '../assets/product/dirty-dish-landing-table-no-logo.webp';
 import stainlessSteelDiningTableImg from '../assets/product/stainless-steel-dining-table-no-logo.webp';
-import potWashSinkImg from '../assets/product/pot-wash-sink-no-logo.webp';
 import tableWithSinkImg from '../assets/product/table-with-sink-no-logo.webp';
-import barSinkWithTableImg from '../assets/product/bar-sink-with-table-no-logo.webp';
 import threeSinkUnitImg from '../assets/product/three-sink-unit-no-logo.webp';
 import overheadShelvesImg from '../assets/product/overhead-shelves-no-logo.webp';
 import workTableCounterImg from '../assets/product/work-table-counter-no-logo.webp';
@@ -83,11 +69,19 @@ import doughKneaderImg from '../assets/product/dough-kneader-no-logo.webp';
 import vegetableCuttingMachineImg from '../assets/product/vegetable-cutting-machine-no-logo.webp';
 import tiltingWetMasalaImg from '../assets/product/tilting-wet-masala-no-logo.webp';
 import vegetableWasherImg from '../assets/product/vegetable-washer-no-logo.webp';
+import spiralMixerImg from '../assets/product/spiral-mixer.webp';
+import planetaryMixerImg from '../assets/product/planetary-mixer.webp';
+import prooferImg from '../assets/product/proofer.webp';
+import breadSlicerImg from '../assets/product/bread-slicer.webp';
+import doughSheeterImg from '../assets/product/dough-sheeter.webp';
+import hoodTypeDishwasherImg from '../assets/product/hood-type-dishwasher.webp';
+import conveyorTypeDishwasherImg from '../assets/product/conveyor-type-dishwasher.webp';
 
 export type Product = {
   name: string;
   image?: string;
   description?: string;
+  group?: string;
   itemCode?: string;
   specs?: { label: string; value: string }[];   // e.g. Dimensions, Capacity, Power Consumption, Temperature, Type
   features?: string[];
@@ -121,19 +115,12 @@ export const cookingProducts: Product[] = [
 export const refrigerationProducts: Product[] = [
   { name: 'Commercial Refrigerated Prep Counter', image: commercialRefrigeratedPrepCounterImg },
   { name: 'Under Counter Refrigerator', image: underCounterRefrigeratorImg },
-  { name: 'Under Counter Bar Chiller', image: underCounterBarChillerImg },
   { name: 'Glass Door Refrigerator', image: glassDoorRefrigeratorImg },
-  { name: 'Four Door Refrigerator', image: fourDoorRefrigeratorImg },
   { name: 'Two Door Refrigerator', image: twoDoorRefrigeratorImg },
   { name: 'Four Door Refrigerator 2', image: fourDoorRefrigeratorsImg },
-  { name: 'Six Door Refrigerator', image: sixDoorRefrigeratorImg },
   { name: 'Water Cooler', image: waterCoolerImg },
-  { name: 'Ice Maker', image: iceMakerImg },
   { name: 'Ambient Bain Marie', image: ambientBainMarieImg },
-  { name: 'Refrigerated Showcase', image: refrigeratedShowcaseImg },
   { name: 'Cold Room', image: coldRoomImg },
-  { name: 'Six Drawer Under Counter Refrigerator', image: sixDrawerUnderCounterRefrigeratorImg },
-  { name: 'Ice Cube Machine', image: iceCubeMachineImg },
   { name: 'Bar Refrigerator', image: barRefrigeratorImg },
 ];
 
@@ -164,16 +151,11 @@ export const islandKitchenProducts: Product[] = [
 
 // TODO(owner): add real description, item code, specs and features for each product, from PSR's own data sheets.
 export const displayCabinetsProducts: Product[] = [
-  { name: 'Refrigerated Display Showcase', image: refrigeratedDisplayShowcaseImg },
-  { name: 'Refrigerated Display Counter', image: refrigeratedDisplayCounterImg },
-  { name: 'Hot Display Cabinet', image: hotDisplayCabinetImg },
-  { name: 'Cold Display Cabinet', image: coldDisplayCabinetImg },
-  { name: 'Cold Display Cabinet 2', image: coldDisplayCabinet2Img },
-  { name: 'Kulfi Showcase', image: kulfiShowcaseImg },
-  { name: 'Sweet Corn & Momos Counter', image: sweetCornMomosCounterImg },
-  { name: 'Sweet Corn Counter', image: sweetCornCounterImg },
-  { name: 'Kulfi Counter', image: kulfiCounterImg },
-  { name: 'Pasta Live Counter', image: pastaLiveCounterImg },
+  { name: 'Ambient Display Counter', image: ambientDisplayCounterImg },
+  { name: 'Hot Display Counter', image: hotDisplayCounterImg },
+  { name: 'Kulfi Display Counter', image: kulfiDisplayCounterImg },
+  { name: 'Ice Cream Display Counter', image: iceCreamDisplayCounterImg },
+  { name: 'Salad Straight Display Counter', image: saladStraightDisplayCounterImg },
 ];
 
 // TODO(owner): add real description, item code, specs and features from PSR's own data sheets.
@@ -197,9 +179,7 @@ export const tableSinksProducts: Product[] = [
   { name: 'Stainless Steel Work Counter with Doors', image: stainlessSteelWorkCounterWithDoorsImg },
   { name: 'Dirty Dish Landing Table', image: dirtyDishLandingTableImg },
   { name: 'Stainless Steel Dining Table', image: stainlessSteelDiningTableImg },
-  { name: 'Pot Wash Sink', image: potWashSinkImg },
   { name: 'Table with Sink', image: tableWithSinkImg },
-  { name: 'Bar Sink with Table', image: barSinkWithTableImg },
   { name: 'Three Sink Unit', image: threeSinkUnitImg },
   { name: 'Overhead Shelves', image: overheadShelvesImg },
   { name: 'Work Table Counter', image: workTableCounterImg },
@@ -219,6 +199,52 @@ export const preparationProducts: Product[] = [
   { name: 'Vegetable Washer', image: vegetableWasherImg },
 ];
 
+// TODO(owner): add real item codes, specs and features from PSR's own data sheets.
+export const importedProducts: Product[] = [
+  {
+    name: 'Spiral Mixer',
+    image: spiralMixerImg,
+    group: 'Bakery Equipment',
+    description: 'Commercial stainless-steel spiral dough mixer with rotating bowl for thorough kneading of bread and bakery doughs.',
+  },
+  {
+    name: 'Planetary Mixer',
+    image: planetaryMixerImg,
+    group: 'Bakery Equipment',
+    description: 'Heavy-duty stainless-steel planetary mixer for whipping batters, creams, icings, and light doughs.',
+  },
+  {
+    name: 'Proofer',
+    image: prooferImg,
+    group: 'Bakery Equipment',
+    description: 'Commercial stainless-steel bakery proofing cabinet with glass doors and tray slides for controlled dough rising.',
+  },
+  {
+    name: 'Bread Slicer',
+    image: breadSlicerImg,
+    group: 'Bakery Equipment',
+    description: 'Industrial stainless-steel bread slicing machine built for clean, uniform slicing of bakery loaves.',
+  },
+  {
+    name: 'Dough Sheeter',
+    image: doughSheeterImg,
+    group: 'Bakery Equipment',
+    description: 'Reversible commercial stainless-steel dough sheeter with twin conveyors and rollers for pastry and laminated doughs.',
+  },
+  {
+    name: 'Hood Type Dishwasher',
+    image: hoodTypeDishwasherImg,
+    group: 'Dishwashing Equipment',
+    description: 'Pass-through commercial stainless-steel hood dishwasher built for rapid, hygienic dishwashing in busy kitchens.',
+  },
+  {
+    name: 'Conveyor Type Dishwasher',
+    image: conveyorTypeDishwasherImg,
+    group: 'Dishwashing Equipment',
+    description: 'High-volume rack conveyor tunnel dishwasher in stainless steel for hotels, canteens, and central sculleries.',
+  },
+];
+
 export const slugify = (name: string) =>
   name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
@@ -231,6 +257,7 @@ export const productsByCategory: Record<string, Product[]> = {
   preparation: preparationProducts,
   'island-kitchen': islandKitchenProducts,
   exhaust: exhaustProducts,
+  imported: importedProducts,
 };
 
 export const findProduct = (category: string | undefined, slug: string | undefined): Product | undefined =>

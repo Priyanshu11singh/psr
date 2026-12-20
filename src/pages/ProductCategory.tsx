@@ -1,7 +1,7 @@
 import { Link, useParams, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronRight, Package } from 'lucide-react';
-import { categories, productsByCategory, slugify } from '../data/catalog';
+import { categories, productsByCategory, slugify, type Product } from '../data/catalog';
 import { whatsappLink } from '../config/site';
 import ProductImage from '../components/ProductImage';
 import NotFound from './NotFound';
@@ -17,7 +17,44 @@ const categoryIntros: Record<string, string> = {
     'Stainless steel work tables, sinks, counters and storage for every station of a commercial kitchen.',
   preparation:
     'Food preparation machines that save time and labour in busy commercial kitchens.',
+  imported:
+    'Imported commercial bakery machinery and dishwashing equipment supplied for bakeries, hotels, restaurants, and central kitchens.',
 };
+
+const renderProductCard = (product: Product, category: string | undefined, idx: number) => (
+  <motion.div
+    initial={{ opacity: 0, y: 12 }}
+    animate={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ delay: (idx % 6) * 0.03 }}
+    key={`${slugify(product.name)}-${idx}`}
+    className="h-full"
+  >
+    <Link
+      to={`/products/${category}/${slugify(product.name)}`}
+      className="h-full flex flex-col bg-white border border-gray-200/80 p-4 rounded-xl shadow-sm hover:shadow-lg hover:border-brand-orange/40 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-all duration-200 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
+    >
+      <div className="aspect-[4/3] w-full rounded-lg overflow-hidden mb-3 relative flex items-center justify-center p-2 bg-gray-50/60">
+        <ProductImage
+          src={product.image}
+          alt={product.name}
+          category={category}
+          className="group-hover:scale-105 transition-transform duration-300 motion-reduce:group-hover:scale-100 mix-blend-multiply"
+        />
+      </div>
+      <div className="flex-1 flex flex-col items-center justify-center text-center pt-1 pb-1">
+        <h4 className="text-[#0e509a] font-bold text-base group-hover:text-brand-orangeText transition-colors leading-snug">
+          {product.name}
+        </h4>
+        {product.description && (
+          <p className="text-xs sm:text-sm text-brand-gray mt-1.5 font-normal leading-relaxed">
+            {product.description}
+          </p>
+        )}
+      </div>
+    </Link>
+  </motion.div>
+);
 
 export default function ProductCategory() {
   const { category } = useParams();
@@ -28,6 +65,17 @@ export default function ProductCategory() {
 
   const displayedProducts = productsByCategory[category ?? ''] ?? [];
   const categoryIntro = categoryIntros[category ?? ''];
+  const productGroups = displayedProducts.some((p) => p.group)
+    ? Array.from(
+        displayedProducts.reduce((map, p) => {
+          const key = p.group ?? currentCategory.label;
+          const list = map.get(key) ?? [];
+          list.push(p);
+          map.set(key, list);
+          return map;
+        }, new Map<string, Product[]>())
+      )
+    : null;
 
   return (
     <div className="pt-24 pb-16 bg-gray-50 min-h-screen">
@@ -75,13 +123,13 @@ export default function ProductCategory() {
       <section className="container-custom py-8 md:py-12">
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Main Grid Content */}
-          <div className="w-full lg:w-3/4 order-2 lg:order-1">
+          <div className="w-full lg:flex-1 min-w-0 order-1">
             {categoryIntro && (
               <p className="text-brand-gray text-base leading-relaxed mb-6">{categoryIntro}</p>
             )}
 
             {displayedProducts.length === 0 ? (
-              <div className="bg-white border border-gray-200/80 rounded-xl p-6 sm:p-10 text-center shadow-sm">
+              <div className="bg-white border border-gray-200/80 rounded-xl p-6 sm:p-10 text-center shadow-sm lg:h-full flex flex-col items-center justify-center">
                 <div className="w-14 h-14 rounded-full bg-brand-light mx-auto mb-4 flex items-center justify-center text-brand-navy">
                   <Package className="w-7 h-7" aria-hidden="true" />
                 </div>
@@ -104,37 +152,22 @@ export default function ProductCategory() {
                   </a>
                 </div>
               </div>
+            ) : productGroups ? (
+              <div className="space-y-10">
+                {productGroups.map(([groupName, groupItems]) => (
+                  <div key={groupName}>
+                    <h2 className="text-xl font-heading font-bold text-brand-navy mb-4 pb-2 border-b border-gray-200">
+                      {groupName}
+                    </h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+                      {groupItems.map((product, idx) => renderProductCard(product, category, idx))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
-                {displayedProducts.map((product, idx) => (
-                  <motion.div
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: (idx % 6) * 0.03 }}
-                    key={`${slugify(product.name)}-${idx}`}
-                    className="h-full"
-                  >
-                    <Link
-                      to={`/products/${category}/${slugify(product.name)}`}
-                      className="h-full flex flex-col bg-white border border-gray-200/80 p-4 rounded-xl shadow-sm hover:shadow-lg hover:border-brand-orange/40 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-all duration-200 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
-                    >
-                      <div className="aspect-[4/3] w-full rounded-lg overflow-hidden mb-3 relative flex items-center justify-center p-2 bg-gray-50/60">
-                        <ProductImage
-                          src={product.image}
-                          alt={product.name}
-                          category={category}
-                          className="group-hover:scale-105 transition-transform duration-300 motion-reduce:group-hover:scale-100 mix-blend-multiply"
-                        />
-                      </div>
-                      <div className="flex-1 flex items-center justify-center text-center pt-1 pb-1">
-                        <h4 className="text-[#0e509a] font-bold text-base group-hover:text-brand-orangeText transition-colors leading-snug">
-                          {product.name}
-                        </h4>
-                      </div>
-                    </Link>
-                  </motion.div>
-                ))}
+                {displayedProducts.map((product, idx) => renderProductCard(product, category, idx))}
               </div>
             )}
 
@@ -168,7 +201,7 @@ export default function ProductCategory() {
           </div>
 
           {/* Sidebar */}
-          <aside className="w-full lg:w-1/4 order-1 lg:order-2 space-y-6">
+          <aside className="w-full lg:w-72 xl:w-80 lg:shrink-0 order-2 space-y-6">
             <div className="bg-white rounded-xl shadow-sm border border-gray-200/80 overflow-hidden lg:sticky lg:top-24">
               <h3 className="bg-brand-navy text-white px-6 py-4 font-heading font-bold uppercase tracking-wider text-sm">
                 Product Categories
