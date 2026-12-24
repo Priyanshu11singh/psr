@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO(owner): replace https://psrequipment.com with your final live domain.
-Sitemap: https://psrequipment.com/sitemap.xml
-
+Sitemap: https://www.psrequipment.com/sitemap.xml

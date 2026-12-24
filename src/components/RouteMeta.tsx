@@ -16,9 +16,9 @@ const staticRouteMeta: Record<string, PageMetaInfo> = {
       'PSR Equipment manufactures and supplies durable, customized commercial kitchen equipment for hotels, restaurants, hospitals and canteens. Layout design, LPG pipeline, exhaust ducting and AMC.',
   },
   '/about': {
-    title: 'About Us | PSR Equipment',
+    title: 'About PSR Equipment | Commercial Kitchens in Faridabad',
     description:
-      'Learn about PSR Equipment, a manufacturer and supplier of durable, customized commercial kitchen equipment and complete kitchen services.',
+      'Commercial kitchen equipment manufacturer & supplier in Faridabad. PSR Equipment builds stainless steel kitchens, layout design & AMC across India.',
   },
   '/products': {
     title: 'Commercial Kitchen Products | PSR Equipment',
@@ -133,19 +133,34 @@ export default function RouteMeta() {
 
   useEffect(() => {
     const meta = resolveMeta(pathname);
-    const origin = site.siteUrl || window.location.origin;
+    const rawOrigin = site.siteUrl || 'https://www.psrequipment.com';
+    const origin = rawOrigin.replace(/^https?:\/\/(?:www\.)?psrequipment\.com$/i, 'https://www.psrequipment.com');
     const cleanPath = pathname !== '/' ? pathname.replace(/\/+$/, '') : '/';
     const canonicalUrl = `${origin}${cleanPath}`;
+    const imageUrl = `${origin}/psr-favicon.png`;
 
     document.title = meta.title;
     setMetaTag('name', 'description', meta.description);
+    setMetaTag('property', 'og:site_name', site.name);
+    setMetaTag('property', 'og:type', 'website');
     setMetaTag('property', 'og:title', meta.title);
     setMetaTag('property', 'og:description', meta.description);
     setMetaTag('property', 'og:url', canonicalUrl);
-    setMetaTag('property', 'og:image', `${origin}/psr-favicon.png`);
+    setMetaTag('property', 'og:image', imageUrl);
+    setMetaTag('name', 'twitter:card', 'summary_large_image');
+    setMetaTag('name', 'twitter:title', meta.title);
+    setMetaTag('name', 'twitter:description', meta.description);
+    setMetaTag('name', 'twitter:image', imageUrl);
     setMetaTag('name', 'robots', meta.noindex ? 'noindex, nofollow' : 'index, follow');
 
-    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const canonicalLinks = Array.from(document.head.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]'));
+    if (meta.noindex) {
+      canonicalLinks.forEach((link) => link.remove());
+      return;
+    }
+
+    let canonical = canonicalLinks[0];
+    canonicalLinks.slice(1).forEach((duplicate) => duplicate.remove());
     if (!canonical) {
       canonical = document.createElement('link');
       canonical.setAttribute('rel', 'canonical');

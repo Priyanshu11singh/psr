@@ -47,15 +47,18 @@ export default function Contact() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
+          access_key: 'c2d9ac17-3581-4b63-9a25-95c95f498a47',
           name: data.name,
           phone: data.phone,
           email: data.email,
           company: data.company,
           message: data.message,
-          _subject: `New website enquiry from ${data.name}`,
+          subject: `New website enquiry from ${data.name}`,
         }),
       });
       if (!res.ok) throw new Error(`Form service responded ${res.status}`);
+      const result = (await res.json()) as { success?: boolean };
+      if (result.success === false) throw new Error('Form submission failed');
       setStatus('success');
       reset();
     } catch {

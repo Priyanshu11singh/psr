@@ -15,8 +15,8 @@ export const site = {
   mapEmbedUrl: '',
   // TODO(owner): confirm working hours with the client, then uncomment.
   // hours: 'Mon–Sat, 9:00 AM – 6:00 PM',
-  // Create a free form at https://formspree.io and set VITE_FORM_ENDPOINT in Vercel (see .env.example)
-  formEndpoint: (import.meta.env.VITE_FORM_ENDPOINT as string | undefined) ?? '',
+  // Web3Forms endpoint (override with VITE_FORM_ENDPOINT in Vercel if needed)
+  formEndpoint: (import.meta.env.VITE_FORM_ENDPOINT as string | undefined) || 'https://api.web3forms.com/submit',
   // TODO(owner): set VITE_SITE_URL in Vercel and replace the placeholder domain in public/robots.txt and public/sitemap.xml.
   siteUrl: ((import.meta.env.VITE_SITE_URL as string | undefined) ?? '').replace(/\/+$/, ''),
 } as const;
